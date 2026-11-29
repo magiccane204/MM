@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: vendorready
+    runtime: docker
+    healthCheckPath: /health
+    disk: {name: uploads, mountPath: /app/uploads, sizeGB: 5}
+    envVars:
+      - {key: MONGODB_URI, sync: false}
+      - {key: JWT_SECRET, generateValue: true}
+      - {key: ZIINA_API_KEY, sync: false}
+      - {key: ZIINA_MODE, value: test}
+      - {key: APP_URL, sync: false}
+      - {key: SMTP_HOST, sync: false}
+      - {key: SMTP_USER, sync: false}
+      - {key: SMTP_PASS, sync: false}
+      - {key: MAIL_FROM, sync: false}
